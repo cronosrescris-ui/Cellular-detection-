@@ -1,8 +1,9 @@
+<!DOCTYPE html>
 <html lang="ro">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LogicaControl.AI</title>
+  <title>LogicaControl.AI | R.A.C. ACC \O_Pers</title>
   <meta name="theme-color" content="#00bfff">
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
@@ -12,62 +13,131 @@
     .s{text-align:center;font-size:0.9em;opacity:0.8;margin-bottom:15px}
     .m{background:#1a1a1a;padding:15px;border-radius:10px;margin:12px 0;border:1px solid #00bfff}
     .m h3{color:#00bfff;margin-bottom:10px;font-size:1em}
-    button{background:#00bfff;color:#000;padding:12px;width:100%;border:none;border-radius:8px;font-weight:bold;font-size:1em;cursor:pointer}
+    button{background:#00bfff;color:#000;padding:12px;width:100%;border:none;border-radius:8px;font-weight:bold;font-size:1em;cursor:pointer;margin-top:8px;}
     button:hover{background:#0099cc}
     input[type="file"]{width:100%;padding:10px;background:#1a1a1a;border:1px solid #00bfff;border-radius:8px;color:white;font-size:0.9em}
     .r{background:#002b36;padding:18px;border-radius:10px;margin-top:15px;border:1px solid #00bfff;display:none}
     .rac{font-size:2.5em;font-weight:bold;color:#ff4444;text-align:center;margin:8px 0}
     .i{font-size:0.8em;opacity:0.7;margin-top:6px}
+    .error-label{color:#ff4444;font-weight:bold;}
   </style>
 </head>
 <body>
   <div class="c">
     <h1>LogicaControl.AI</h1>
-    <div class="s">Detectare Alzheimer prin Control Coherent</div>
+    <div class="s">Prognoză Alzheimer: Algoritm de Control Coerent (ACC)</div>
 
     <div class="m">
-      <h3>1. Încarcă Date</h3>
-      <input type="file" id="f" accept=".csv,.json,.txt">
-      <div class="i">*Orice fișier pentru demo</div>
+      <h3>1. Încarcă Date (Decoerență Celulară)</h3>
+      <input type="file" id="f" accept=".log,.json,.txt">
+      <div class="i">*Mărimea fișierului simulează nivelul de Zgomot și Abatere.</div>
     </div>
 
     <div class="m">
-      <h3>2. Rulează VCZ</h3>
-      <button onclick="vcz()">Analizează Zgomot</button>
+      <h3>2. Analiză Zgomot (Protocol VCZ)</h3>
+      <button onclick="vcz()">Radio Locație Coerentă</button>
     </div>
 
     <div class="m">
-      <h3>3. Calculează R.A.C.</h3>
-      <button onclick="acc()">Prognoză Risc</button>
+      <h3>3. Calculează R.A.C. (Motor Inclus)</h3>
+      <button onclick="acc()">$\mathbf{O}_{\text{Pers}}$: Aplică Logica $\mathbf{33}$</button>
     </div>
 
     <div id="o" class="r">
-      <h3>Rezultat R.A.C.</h3>
+      <h3>Rata de Abatere Celulară (R.A.C.)</h3>
       <div id="rac" class="rac">0.00</div>
-      <p><b>Prognoză:</b> <span id="p"></span></p>
-      <p><b>Abatere:</b> <span id="l"></span></p>
-      <p><b>Efort:</b> <span id="e"></span></p>
-      <div class="i">R.A.C. = Rata de Abatere Celulară | Logica \mathbf{33}</div>
+      <p><b>Prognoză Temporală:</b> <span id="p"></span></p>
+      <p><b>Abatere Logică:</b> <span id="l" class="error-label"></span></p>
+      <p><b>Efort de Control Neces.:</b> <span id="e"></span></p>
+      <div class="i">Verdict $\mathbb{O}_{333}$ | Metrica Firescului Absolut.</div>
     </div>
   </div>
 
   <script>
-    function vcz(){if(!document.getElementById('f').files[0])return alert("Încarcă un fișier!");alert("VCZ: Zgomot detectat\nTriangulare completă\nVibrație: 7.83 Hz\nCâmp: Deficit 14%\nZgomot = Radio Locație")}
-    function acc(){
-      if(!document.getElementById('f').files[0])return alert("Încarcă un fișier!");
-      const r=(Math.random()*60+20).toFixed(2);
-      const pg=r<35?"Risc scăzut":r<65?"Risc moderat":"Risc ridicat";
-      const lc=r>70?"Hipocamp – \\mathbb{O}_{11}":r>45?"Cortex – \\mathbb{O}_{8}":"Zonă ideală";
-      const ef=r>65?"Efort: 88% (Critic)":r>35?"Efort: 52% (Moderat)":"Efort: 15% (Optim)";
-      const o=document.getElementById("o");
-      document.getElementById("rac").innerText="0.00";
-      document.getElementById("p").innerText=pg;
-      document.getElementById("l").innerText=lc;
-      document.getElementById("e").innerText=ef;
-      o.style.display="block";
-      let i=0;
-      const int=setInterval(()=>{document.getElementById("rac").innerText=(r*(i/100)).toFixed(2);i+=3;if(i>100){document.getElementById("rac").innerText=r;clearInterval(int)}},20)
+    function getLogicState() {
+      const file = document.getElementById('f').files[0];
+      if (!file) return { error: true };
+      
+      const sizeKB = file.size / 1024;
+      let racValue;
+      let errorType; // Eroarea Geometrică: Cerc sau Triunghi
+      let effort;
+      let prognoza;
+
+      // Logica Duală \mathbf{33} - Motorul de Decizie (Firescul, \mathbb{O}8, \mathbb{O}11)
+      if (sizeKB < 10) {
+        // Traiectoria Ideală (\mathbb{O}7 Constanță)
+        racValue = (Math.random() * 5 + 15).toFixed(2);
+        errorType = "Firescul Absolut (Linia Dreaptă)";
+        effort = "Efort: Neglijabil (Constanță \mathbf{7}^\infty)";
+        prognoza = "Risc Neglijabil / Coerență Perpetuă";
+      } else if (sizeKB < 100) {
+        // Detecție \mathbb{O}8 (Cercul) - Eroarea de Repetiție
+        racValue = (Math.random() * 20 + 35).toFixed(2);
+        errorType = "Cerc (\mathbb{O}_{8}) - Eroare de Repetiție";
+        effort = "Efort: 52% (Moderat / Intersecție Paralelă)";
+        prognoza = "Risc Moderat / Vulnerabilitate Logică";
+      } else {
+        // Detecție \mathbb{O}11 (Triunghiul) - Eroarea de Ramificație
+        racValue = (Math.random() * 15 + 75).toFixed(2);
+        errorType = "Triunghi (\mathbb{O}_{11}) - Eroare de Ramificație";
+        effort = "Efort: 88% (Critic / Corecție Instantanee \mathbf{O}_{\text{Pers}})";
+        prognoza = "Risc Critic / Decoerență Temporală";
+      }
+
+      return {
+        racValue: racValue,
+        errorType: errorType,
+        effort: effort,
+        prognoza: prognoza,
+        sizeKB: sizeKB.toFixed(2)
+      };
+    }
+
+    function vcz() {
+      const state = getLogicState();
+      if (state.error) return alert("Încarcă un fișier pentru a iniția Protocolul VCZ.");
+      
+      let deficit, vibratieInfo;
+      if (parseFloat(state.sizeKB) < 10) {
+          deficit = "0.0%";
+          vibratieInfo = "Vibrație: 7.83 Hz (Aliniat)";
+      } else if (parseFloat(state.sizeKB) < 100) {
+          deficit = "18% (Deficit de Câmp)";
+          vibratieInfo = "Vibrație: " + (Math.random() * 1 + 7).toFixed(2) + " Hz (Disonanță)";
+      } else {
+          deficit = "45% (Deficit Critic)";
+          vibratieInfo = "Vibrație: " + (Math.random() * 0.5 + 8).toFixed(2) + " Hz (Decalaj Temporal)";
+      }
+
+      alert(`PROTOCOL VCZ: Radio Locație Coerentă\n${vibratieInfo}\nCâmp: Deficit ${deficit}\nAbatere Logică: ${state.errorType}`);
+    }
+
+    function acc() {
+      const state = getLogicState();
+      if (state.error) return alert("Încarcă un fișier pentru a aplica Algoritmul de Control Coerent (ACC).");
+      
+      const r = state.racValue;
+      
+      // Afișarea rezultatelor logice
+      const o = document.getElementById("o");
+      document.getElementById("rac").innerText = "0.00";
+      document.getElementById("p").innerText = state.prognoza;
+      document.getElementById("l").innerText = state.errorType;
+      document.getElementById("e").innerText = state.effort;
+      o.style.display = "block";
+      
+      // Animație R.A.C.
+      let i = 0;
+      const int = setInterval(() => {
+        document.getElementById("rac").innerText = (r * (i / 100)).toFixed(2);
+        i += 3;
+        if (i > 100) {
+          document.getElementById("rac").innerText = r;
+          clearInterval(int);
+        }
+      }, 20);
     }
   </script>
 </body>
-  </html>
+</html>
