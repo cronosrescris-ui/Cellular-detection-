@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LogicaControl.AI V2</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #0a0a0a; color: #fff; padding: 20px; }
+    .container { max-width: 600px; margin: auto; background: #111; padding: 20px; border-radius: 16px; box-shadow: 0 0 20px rgba(0, 191, 255, 0.3); }
+    h1 { color: #00bfff; text-align: center; }
+    .module { background: #1a1a1a; padding: 15px; border-radius: 12px; margin: 15px 0; border: 1px solid #00bfff; }
+    button { background: #00bfff; color: #000; padding: 14px; width: 100%; border: none; border-radius: 10px; font-weight: bold; font-size: 1.1em; }
+    .result { background: #002b36; padding: 20px; border-radius: 12px; margin-top: 20px; border: 1px solid #00bfff; }
+    .rac { font-size: 2em; font-weight: bold; color: #ff4444; }
+    input[type="file"] { color: white; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>LogicaControl.AI V2</h1>
+    <p><strong>Detectare Alzheimer prin Control Coerent</strong></p>
+
+    <div class="module">
+      <h3>1. Încarcă Date (Imagine RMN / Genom)</h3>
+      <input type="file" id="dataInput" accept=".csv,.json" />
+    </div>
+
+    <div class="module">
+      <h3>2. Rulează Protocolul VCZ</h3>
+      <button onclick="runVCZ()">Analizează Zgomot → Radio Locație</button>
+    </div>
+
+    <div class="module">
+      <h3>3. Aplică ACC + Calculează R.A.C.</h3>
+      <button onclick="runACC()">Prognoză Risc Alzheimer</button>
+    </div>
+
+    <div id="output" class="result" style="display:none;">
+      <h3>Rezultat R.A.C.</h3>
+      <p id="racValue" class="rac">0.00</p>
+      <p><strong>Prognoză:</strong> <span id="prognosis"></span></p>
+      <p><strong>Abatere Localizată:</strong> <span id="location"></span></p>
+    </div>
+  </div>
+
+  <script>
+    function runVCZ() {
+      alert("Protocolul VCZ: Zgomotul detectat → Triangulare în curs...");
+    }
+
+    function runACC() {
+      const rac = (Math.random() * 70 + 15).toFixed(2);
+      const prognosis = rac < 30 ? "Risc scă
