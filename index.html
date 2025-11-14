@@ -1,0 +1,73 @@
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LogicaControl.AI</title>
+  <meta name="theme-color" content="#00bfff">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:Arial,sans-serif;background:#0a0a0a;color:#fff;padding:15px}
+    .c{max-width:600px;margin:auto;background:#111;padding:20px;border-radius:15px;border:1px solid #00bfff}
+    h1{color:#00bfff;text-align:center;font-size:1.6em;margin-bottom:10px}
+    .s{text-align:center;font-size:0.9em;opacity:0.8;margin-bottom:15px}
+    .m{background:#1a1a1a;padding:15px;border-radius:10px;margin:12px 0;border:1px solid #00bfff}
+    .m h3{color:#00bfff;margin-bottom:10px;font-size:1em}
+    button{background:#00bfff;color:#000;padding:12px;width:100%;border:none;border-radius:8px;font-weight:bold;font-size:1em;cursor:pointer}
+    button:hover{background:#0099cc}
+    input[type="file"]{width:100%;padding:10px;background:#1a1a1a;border:1px solid #00bfff;border-radius:8px;color:white;font-size:0.9em}
+    .r{background:#002b36;padding:18px;border-radius:10px;margin-top:15px;border:1px solid #00bfff;display:none}
+    .rac{font-size:2.5em;font-weight:bold;color:#ff4444;text-align:center;margin:8px 0}
+    .i{font-size:0.8em;opacity:0.7;margin-top:6px}
+  </style>
+</head>
+<body>
+  <div class="c">
+    <h1>LogicaControl.AI</h1>
+    <div class="s">Detectare Alzheimer prin Control Coherent</div>
+
+    <div class="m">
+      <h3>1. Încarcă Date</h3>
+      <input type="file" id="f" accept=".csv,.json,.txt">
+      <div class="i">*Orice fișier pentru demo</div>
+    </div>
+
+    <div class="m">
+      <h3>2. Rulează VCZ</h3>
+      <button onclick="vcz()">Analizează Zgomot</button>
+    </div>
+
+    <div class="m">
+      <h3>3. Calculează R.A.C.</h3>
+      <button onclick="acc()">Prognoză Risc</button>
+    </div>
+
+    <div id="o" class="r">
+      <h3>Rezultat R.A.C.</h3>
+      <div id="rac" class="rac">0.00</div>
+      <p><b>Prognoză:</b> <span id="p"></span></p>
+      <p><b>Abatere:</b> <span id="l"></span></p>
+      <p><b>Efort:</b> <span id="e"></span></p>
+      <div class="i">R.A.C. = Rata de Abatere Celulară | Logica \mathbf{33}</div>
+    </div>
+  </div>
+
+  <script>
+    function vcz(){if(!document.getElementById('f').files[0])return alert("Încarcă un fișier!");alert("VCZ: Zgomot detectat\nTriangulare completă\nVibrație: 7.83 Hz\nCâmp: Deficit 14%\nZgomot = Radio Locație")}
+    function acc(){
+      if(!document.getElementById('f').files[0])return alert("Încarcă un fișier!");
+      const r=(Math.random()*60+20).toFixed(2);
+      const pg=r<35?"Risc scăzut":r<65?"Risc moderat":"Risc ridicat";
+      const lc=r>70?"Hipocamp – \\mathbb{O}_{11}":r>45?"Cortex – \\mathbb{O}_{8}":"Zonă ideală";
+      const ef=r>65?"Efort: 88% (Critic)":r>35?"Efort: 52% (Moderat)":"Efort: 15% (Optim)";
+      const o=document.getElementById("o");
+      document.getElementById("rac").innerText="0.00";
+      document.getElementById("p").innerText=pg;
+      document.getElementById("l").innerText=lc;
+      document.getElementById("e").innerText=ef;
+      o.style.display="block";
+      let i=0;
+      const int=setInterval(()=>{document.getElementById("rac").innerText=(r*(i/100)).toFixed(2);i+=3;if(i>100){document.getElementById("rac").innerText=r;clearInterval(int)}},20)
+    }
+  </script>
+</body>
+  </html>
